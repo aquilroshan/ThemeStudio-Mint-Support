@@ -1,0 +1,96 @@
+name: Bug report
+description: Something is broken or behaving unexpectedly on Linux Mint (Cinnamon)
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug in **Theme Studio for Linux Mint**.
+        Fill in as much as you can — the more detail, the faster the fix.
+
+  - type: input
+    id: version
+    attributes:
+      label: Theme Studio version
+      description: Run `./theme-studio.sh --version` in the extracted ThemeStudio-Mint folder.
+      placeholder: e.g. Theme Studio 3.0.0
+    validations:
+      required: true
+
+  - type: input
+    id: mint-version
+    attributes:
+      label: Linux Mint version
+      description: Run `cat /etc/linuxmint/info` (or check System Info).
+      placeholder: e.g. Linux Mint 27 Adrien or Linux Mint 22.3 Zena
+    validations:
+      required: true
+
+  - type: input
+    id: cinnamon
+    attributes:
+      label: Cinnamon version
+      description: Run `cinnamon --version`.
+      placeholder: e.g. Cinnamon 6.8.0 or Cinnamon 6.6.9
+    validations:
+      required: true
+
+  - type: dropdown
+    id: session
+    attributes:
+      label: Display session
+      description: Run `echo "$XDG_SESSION_TYPE"`.
+      options:
+        - X11 (default)
+        - Wayland
+        - Unknown
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part of the app?
+      options:
+        - Looks
+        - GTK Themes
+        - Icon Packs
+        - Desktop Themes (Cinnamon panel / menu)
+        - Uninstall / Reset to Mint-Y default
+        - App startup / One-Time GUI Setup
+        - Installer (theme-studio.sh)
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the problem. What did you do, what happened, what did you expect?
+      placeholder: |
+        1. I opened the app and went to ...
+        2. I clicked ...
+        3. This happened: ...
+        4. I expected: ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Terminal output / screenshots
+      description: |
+        Paste any output from `~/.cache/theme-studio-mint/gui.log` or terminal, and drag screenshots here.
+      render: text
+
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues and this has not been reported before.
+          required: true
+        - label: I am not posting license keys, purchase details, or personal information.
+          required: true
